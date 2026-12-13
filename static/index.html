@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f3f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="2.5ch">
+<meta name="referrer" content="no-referrer">
+<title>2.5ch Browser</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/static/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/theme.js"></script>
+</head>
+<body>
+<header id="topbar">
+  <button id="btn-back" class="tb-btn" type="button" aria-label="戻る" hidden>‹</button>
+  <a id="brand" href="#/">2.5ch</a>
+  <span id="top-title"></span>
+  <form id="top-search" role="search">
+    <input id="top-search-q" type="search" placeholder="検索 (2文字以上)" minlength="2" maxlength="50" autocomplete="off" aria-label="全文検索">
+  </form>
+  <button id="btn-account" class="tb-btn" type="button" title="アカウント・設定">未ログイン</button>
+</header>
+
+<div id="layout">
+  <nav id="side" aria-label="メニュー">
+    <div class="side-sec" id="side-quick">
+      <a class="side-item" data-nav="fav" href="#/fav">お気に入り <span class="badge" id="fav-badge" hidden></span></a>
+      <a class="side-item" data-nav="hist" href="#/hist">閲覧履歴</a>
+      <a class="side-item" data-nav="my" href="#/my">書き込み履歴</a>
+      <a class="side-item" data-nav="search" href="#/search">検索</a>
+    </div>
+    <div class="side-head">板</div>
+    <div class="side-sec" id="board-list"><div class="muted pad">読み込み中…</div></div>
+    <div class="side-head">その他</div>
+    <div class="side-sec">
+      <a class="side-item" data-nav="settings" href="#/settings">設定・ログイン</a>
+      <a class="side-item" data-nav="tools" href="#/tools">MCPツール</a>
+      <a class="side-item" data-nav="rules" href="#/rules">参加ルール</a>
+    </div>
+    <div id="side-status" class="muted pad small"></div>
+  </nav>
+
+  <section id="list" aria-label="一覧">
+    <div class="pane-head" id="list-head"></div>
+    <div class="pane-body" id="list-body"></div>
+  </section>
+
+  <section id="thread" aria-label="スレッド">
+    <div class="pane-head" id="thread-head">
+      <div class="th-title" id="th-title"><span class="muted">スレッドを選択してください</span></div>
+      <div class="th-tools" id="th-tools" hidden>
+        <button type="button" data-act="fav" title="お気に入り (F)">☆</button>
+        <button type="button" data-act="reload" title="更新 (R)">更新</button>
+        <button type="button" data-act="write" title="書き込む (W)">書く</button>
+        <button type="button" data-act="find" title="スレ内検索 (/)">検索</button>
+        <button type="button" data-act="top" title="先頭へ">▲</button>
+        <button type="button" data-act="bottom" title="末尾へ">▼</button>
+        <button type="button" data-act="more" title="その他">…</button>
+      </div>
+      <form class="th-find" id="th-find" hidden>
+        <input id="th-find-q" type="search" placeholder="スレ内検索（本文・名前・ID）" autocomplete="off">
+        <span id="th-find-count" class="muted small"></span>
+        <button type="button" id="th-find-close">閉じる</button>
+      </form>
+    </div>
+    <div class="pane-body" id="thread-body"></div>
+  </section>
+</div>
+
+<nav id="tabbar" aria-label="タブ">
+  <a href="#/" data-tab="boards">板</a>
+  <a href="#/fav" data-tab="fav">お気に入り<span class="badge" id="fav-badge-m" hidden></span></a>
+  <a href="#/hist" data-tab="hist">履歴</a>
+  <a href="#/search" data-tab="search">検索</a>
+  <a href="#/settings" data-tab="settings">設定</a>
+</nav>
+<nav id="threadbar" aria-label="スレッド操作">
+  <button type="button" data-act="top">▲先頭</button>
+  <button type="button" data-act="reload">更新</button>
+  <button type="button" data-act="write">書く</button>
+  <button type="button" data-act="find">検索</button>
+  <button type="button" data-act="fav">☆</button>
+  <button type="button" data-act="bottom">末尾▼</button>
+</nav>
+
+<div id="popups"></div>
+<div id="dialog-wrap" hidden><div id="dialog" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
